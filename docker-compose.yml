@@ -1,0 +1,26 @@
+services:
+  pulsar:
+    image: apachepulsar/pulsar:latest
+    container_name: pulsar-standalone
+    ports:
+      - "6650:6650"  # Pulsar protocol
+      - "8080:8080"  # Admin API and Dashboard
+    command: bin/pulsar standalone
+    environment:
+      - PULSAR_GC=-XX:+UseG1GC -XX:MaxGCPauseMillis=10 -XX:+ParallelRefProcEnabled -XX:+UnlockDiagnosticVMOptions -XX:-ResizePLAB
+      - PULSAR_LOG_LEVEL=info
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/admin/v2/clusters"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - pulsar_data:/pulsar/data
+
+volumes:
+  pulsar_data:
+    driver: local
+
+networks:
+  default:
+    name: pulsar-network
