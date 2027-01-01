@@ -154,7 +154,7 @@ func (sr *SchemaRegistry) GetSchema(ctx context.Context, topic string) (*SchemaI
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch schema: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
 		body, _ := io.ReadAll(resp.Body)
@@ -315,7 +315,9 @@ func (p *Pulsar) producerClass(call sobek.ConstructorCall) *sobek.Object {
 	}
 
 	if err := prodObj.Set("close", func(call sobek.FunctionCall) sobek.Value {
-		prod.close()
+		if err := prod.close(); err != nil {
+			common.Throw(runtime, err)
+		}
 		return sobek.Undefined()
 	}); err != nil {
 		common.Throw(runtime, err)

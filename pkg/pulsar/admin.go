@@ -146,7 +146,9 @@ func (p *Pulsar) adminClientClass(call sobek.ConstructorCall) *sobek.Object {
 	}
 
 	if err := adminObj.Set("close", func(call sobek.FunctionCall) sobek.Value {
-		adminCli.close()
+		if err := adminCli.close(); err != nil {
+			common.Throw(runtime, err)
+		}
 		return sobek.Undefined()
 	}); err != nil {
 		common.Throw(runtime, err)
@@ -190,7 +192,7 @@ func (ac *AdminClient) createTopic(cfg TopicConfig) error {
 		if err != nil {
 			return err
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		if resp.StatusCode >= 300 {
 			data, _ := io.ReadAll(resp.Body)
 			return fmt.Errorf("create partitioned topic failed (%d): %s", resp.StatusCode, string(data))
@@ -203,7 +205,7 @@ func (ac *AdminClient) createTopic(cfg TopicConfig) error {
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode >= 300 {
 		data, _ := io.ReadAll(resp.Body)
 		return fmt.Errorf("create topic failed (%d): %s", resp.StatusCode, string(data))
@@ -217,7 +219,7 @@ func (ac *AdminClient) deleteTopic(topic string) error {
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode >= 300 {
 		data, _ := io.ReadAll(resp.Body)
 		return fmt.Errorf("delete topic failed (%d): %s", resp.StatusCode, string(data))
@@ -232,7 +234,7 @@ func (ac *AdminClient) listTopics() []TopicInfo {
 		logger.WithError(err).Error("failed to list topics")
 		return []TopicInfo{}
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode >= 300 {
 		logger.Errorf("list topics returned HTTP %d", resp.StatusCode)

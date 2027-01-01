@@ -154,7 +154,9 @@ func (p *Pulsar) consumerClass(call sobek.ConstructorCall) *sobek.Object {
 	}
 
 	if err := consObj.Set("close", func(call sobek.FunctionCall) sobek.Value {
-		cons.close()
+		if err := cons.close(); err != nil {
+			common.Throw(runtime, err)
+		}
 		return sobek.Undefined()
 	}); err != nil {
 		common.Throw(runtime, err)
@@ -196,7 +198,9 @@ func (cons *Consumer) consume(cfg ConsumeConfig) []ConsumedMessage {
 		})
 
 		// Acknowledge the message
-		cons.consumer.Ack(msg)
+		if err := cons.consumer.Ack(msg); err != nil {
+			logger.WithError(err).Warn("failed to acknowledge message")
+		}
 	}
 
 	return messages
