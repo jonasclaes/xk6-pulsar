@@ -1,4 +1,4 @@
-FROM golang:1.26.4-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 # Install dependencies
 RUN apk add --no-cache git make bash
