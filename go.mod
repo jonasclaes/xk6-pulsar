@@ -5,9 +5,11 @@ go 1.26.4
 require (
 	github.com/apache/pulsar-client-go v0.20.0
 	github.com/grafana/sobek v0.0.0-20261214135830-32fe722227d3
-	github.com/stretchr/testify v1.11.1
+	github.com/stretchr/testify v1.12.1
 	go.k6.io/k6 v1.8.3
 )
+
+require go.yaml.in/yaml/v3 v3.0.5 // indirect
 
 require (
 	github.com/AthenZ/athenz v1.12.13 // indirect
