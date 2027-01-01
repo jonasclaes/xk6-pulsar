@@ -4,7 +4,7 @@ go 1.26.4
 
 require (
 	github.com/apache/pulsar-client-go v0.20.0
-	github.com/grafana/sobek v0.0.0-20261105103427-a5b602015248
+	github.com/grafana/sobek v0.0.0-20261214135830-32fe722227d3
 	github.com/stretchr/testify v1.11.1
 	go.k6.io/k6 v1.8.3
 )
@@ -21,7 +21,7 @@ require (
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
-	github.com/dlclark/regexp2/v2 v2.11.0 // indirect
+	github.com/dlclark/regexp2/v2 v2.13.2 // indirect
 	github.com/emirpasic/gods v1.18.1 // indirect
 	github.com/evanw/esbuild v0.28.1 // indirect
 	github.com/fatih/color v1.19.0 // indirect
